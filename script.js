@@ -107,7 +107,7 @@ for (let i = 0; i < 14; i++) {
   floatingHearts.appendChild(heart);
 }
 
-// Six-digit keypad
+// Four-digit keypad
 function updatePasswordDots() {
   [...$("password-dots").children].forEach((dot, i) =>
     dot.classList.toggle("filled", i < enteredPassword.length)
@@ -192,49 +192,26 @@ function createInteractiveStars() {
     container.appendChild(star);
   }
 }
-$("next-message").addEventListener("click", showMessage);
 $("close-message").addEventListener("click", () => $("message-modal").classList.add("hidden"));
 
 $("moon").addEventListener("click", () => $("proposal-modal").classList.remove("hidden"));
 $("close-proposal").addEventListener("click", () => $("proposal-modal").classList.add("hidden"));
 
-async function submitAnswer(answer) {
+function submitAnswer(answer) {
   $("proposal-modal").classList.add("hidden");
 
-  if (!ANSWER_API_URL) {
-    $("response-icon").textContent = "🌙";
-    $("response-title").textContent = "One Last Step";
+  if (answer === "YES") {
+    $("response-icon").textContent = "❤️";
+    $("response-title").textContent = "You Made It Glow!";
     $("response-text").textContent =
-      "This is a preview: the private answer system is not connected yet, so your answer has not been saved.";
-    $("response-modal").classList.remove("hidden");
-    return;
+      "That made this little universe feel even more magical. Thank you for sharing your heart. ❤️";
+  } else {
+    $("response-icon").textContent = "🌷";
+    $("response-title").textContent = "Thank You, Fairy";
+    $("response-text").textContent =
+      "Thank you for being honest. Your feelings matter, and I wish you nothing but happiness. 🌷";
   }
 
-  try {
-    const response = await fetch(ANSWER_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ answer, submittedAt: new Date().toISOString() })
-    });
-    if (!response.ok) throw new Error("Submission failed");
-    if (answer === "YES") {
-      $("response-icon").textContent = "❤️";
-      $("response-title").textContent = "You Made It Glow!";
-      $("response-text").textContent =
-        "Thank you for sharing your heart. You just made this little universe glow a little brighter. ❤️";
-    } else {
-      $("response-icon").textContent = "🌷";
-      $("response-title").textContent = "Thank You, Fairy";
-      $("response-text").textContent =
-        "Thank you for being honest. Your feelings matter, and I wish you nothing but happiness. 🌷";
-    }
-  } catch (error) {
-    $("response-icon").textContent = "🌷";
-    $("response-title").textContent = "A Little Pause";
-    $("response-text").textContent =
-      "Your response couldn't be sent right now. Please try again later.";
-    console.error(error);
-  }
   $("response-modal").classList.remove("hidden");
 }
 $("yes-button").addEventListener("click", () => submitAnswer("YES"));
