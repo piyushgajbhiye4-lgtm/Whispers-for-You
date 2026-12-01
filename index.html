@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b24">
+  <title>Whispers for You</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="star-background" aria-hidden="true"></div>
+  <div id="floating-hearts" aria-hidden="true"></div>
+
+  <main>
+    <section id="lock-screen" class="screen active">
+      <div class="lock-card">
+        <div class="small-moon">☾</div>
+        <p class="eyebrow">A LITTLE UNIVERSE, JUST FOR YOU</p>
+        <h1>Whispers <span>for You</span></h1>
+        <p class="intro">A tiny world of stars, wishes and words.</p>
+        <div id="password-dots" class="password-dots" aria-label="Six digit password">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="keypad">
+          <button data-number="1">1</button><button data-number="2">2</button><button data-number="3">3</button>
+          <button data-number="4">4</button><button data-number="5">5</button><button data-number="6">6</button>
+          <button data-number="7">7</button><button data-number="8">8</button><button data-number="9">9</button>
+          <button data-number="clear" class="utility">⌫</button><button data-number="0">0</button><button data-number="enter" class="utility">♡</button>
+        </div>
+        <p id="lock-message" class="feedback" aria-live="polite"></p>
+        <p class="gentle-note">A little secret waits beyond this door ♡</p>
+      </div>
+    </section>
+
+    <section id="universe-screen" class="screen">
+      <header class="universe-heading">
+        <p class="eyebrow">WELCOME TO YOUR LITTLE UNIVERSE</p>
+        <h1>For Fairy <span>♡</span></h1>
+        <p>Tap a star. Let a little whisper find you.</p>
+      </header>
+      <div class="sky">
+        <div id="interactive-stars" aria-label="Interactive stars"></div>
+        <button id="moon" class="moon" aria-label="Visit the moon">
+          <span>☾</span>
+          <small>visit me</small>
+        </button>
+      </div>
+      <p class="bottom-note">Somewhere between the stars, a little feeling is waiting.</p>
+    </section>
+  </main>
+
+  <div id="welcome-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="modal-card">
+      <div class="modal-symbol">✨</div>
+      <p class="eyebrow">A MESSAGE FROM THE UNIVERSE</p>
+      <h2 id="welcome-title">Hello, Fairy</h2>
+      <p>Every star in this sky holds a little message for you… some are sweet, some are poems, and some hold feelings that words could never fully express. Tap the stars and discover their little secrets. Don't forget to visit the moon. 🌙</p>
+      <button id="explore-button" class="primary-button">Explore the stars ✨</button>
+    </div>
+  </div>
+
+  <div id="message-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="message-title">
+    <div class="modal-card">
+      <div id="message-icon" class="modal-symbol">♡</div>
+      <p id="message-category" class="eyebrow">A LITTLE WHISPER</p>
+      <h2 id="message-title">A little note</h2>
+      <p id="message-text" class="message-copy"></p>
+      <div class="modal-actions">
+        <button id="close-message" class="secondary-button">Close</button>
+        <button id="next-message" class="primary-button">Another whisper ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="proposal-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="proposal-title">
+    <div class="modal-card">
+      <div class="modal-symbol">🌙</div>
+      <p class="eyebrow">A QUESTION FROM THE MOON</p>
+      <h2 id="proposal-title">Do you love me?</h2>
+      <p class="proposal-note">Answer with your heart. No pressure, ever. ♡</p>
+      <p class="privacy-note">Your answer will be shared privately with the person who created this little universe.</p>
+      <div class="modal-actions">
+        <button id="yes-button" class="primary-button">YES ❤️</button>
+        <button id="no-button" class="secondary-button">NO 🌷</button>
+      </div>
+      <button id="close-proposal" class="text-button">Maybe later</button>
+    </div>
+  </div>
+
+  <div id="response-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="response-title">
+    <div class="modal-card">
+      <div id="response-icon" class="modal-symbol">💗</div>
+      <h2 id="response-title">Thank you</h2>
+      <p id="response-text"></p>
+      <button id="finish-button" class="primary-button">Back to the stars</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

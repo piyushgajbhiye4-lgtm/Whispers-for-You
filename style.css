@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --night: #080a20;
+  --navy: #111638;
+  --lavender: #c9b9ff;
+  --pink: #f3b8d7;
+  --white: #fffaff;
+  --muted: #c8c5dc;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100vh; overflow-x: hidden; color: var(--white);
+  background: radial-gradient(ellipse at 50% 20%, #24264e 0%, #11142f 42%, #07091b 100%);
+  font-family: 'DM Sans', sans-serif;
+}
+button { font: inherit; cursor: pointer; }
+#star-background, #floating-hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.background-star { position: absolute; color: #fff; opacity: .55; font-size: 10px; animation: twinkle 3s ease-in-out infinite alternate; }
+.floating-heart { position: absolute; bottom: -50px; color: #f3b8d7; opacity: 0; font-size: 18px; animation: floatUp 14s linear infinite; }
+main { position: relative; z-index: 1; min-height: 100vh; }
+.screen { display: none; min-height: 100vh; padding: 28px 18px; }
+.screen.active { display: flex; align-items: center; justify-content: center; flex-direction: column; }
+.lock-card, .modal-card {
+  width: min(100%, 440px); padding: 34px 28px; text-align: center;
+  border: 1px solid rgba(221,207,255,.23); border-radius: 28px;
+  background: linear-gradient(145deg, rgba(35,37,77,.88), rgba(15,17,44,.91));
+  box-shadow: 0 22px 80px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.07);
+  backdrop-filter: blur(14px);
+}
+.small-moon { font-size: 38px; color: var(--lavender); margin-bottom: 4px; }
+.eyebrow { color: var(--pink); letter-spacing: .2em; font-size: 10px; line-height: 1.7; font-weight: 600; }
+h1, h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+h1 { font-size: clamp(42px, 10vw, 58px); margin: 8px 0; }
+h1 span { color: var(--pink); }
+h2 { font-size: 36px; margin: 8px 0 14px; }
+.intro, .universe-heading p, .modal-card > p:not(.eyebrow) { color: var(--muted); line-height: 1.75; font-size: 14px; }
+.password-dots { display: flex; justify-content: center; gap: 15px; margin: 25px 0 22px; }
+.password-dots span { width: 11px; height: 11px; border: 1px solid var(--lavender); border-radius: 50%; }
+.password-dots span.filled { background: var(--pink); box-shadow: 0 0 13px var(--pink); }
+.keypad { width: min(100%, 260px); margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+.keypad button { aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(219,204,255,.25); color: white; background: rgba(255,255,255,.06); font-size: 19px; transition: .2s; }
+.keypad button:hover { background: rgba(201,185,255,.2); transform: scale(1.05); }
+.keypad .utility { color: var(--pink); }
+.feedback { min-height: 20px; color: #ffc5df; font-size: 12px; }
+.gentle-note, .bottom-note { color: #aaa6c8; font-size: 11px; letter-spacing: .06em; }
+.universe-heading { text-align: center; margin: 12px auto 8px; }
+.universe-heading h1 { margin: 0; }
+.sky { position: relative; width: min(100%, 900px); height: min(66vh, 570px); min-height: 390px; margin: 12px auto; border: 1px solid rgba(206,192,255,.13); border-radius: 28px; overflow: hidden; background: radial-gradient(ellipse at center, rgba(74,65,124,.25), rgba(8,10,32,.12) 65%); }
+#interactive-stars { position: absolute; inset: 0; }
+.interactive-star { position: absolute; transform: translate(-50%,-50%); border: 0; background: transparent; color: #fff0c7; font-size: clamp(18px, 3vw, 27px); text-shadow: 0 0 12px #f6d8ff; animation: twinkle 2.2s ease-in-out infinite alternate; padding: 8px; }
+.interactive-star:hover { color: var(--pink); transform: translate(-50%,-50%) scale(1.55); }
+.moon { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 112px; height: 112px; border: 0; border-radius: 50%; color: #4a4265; background: radial-gradient(circle at 35% 30%, #fffde7, #e5d8ff 65%, #b6a4df); box-shadow: 0 0 35px rgba(222,207,255,.6), 0 0 100px rgba(204,179,255,.25); }
+.moon span { display: block; font-size: 57px; line-height: 1; }
+.moon small { display: block; color: #554c70; font-size: 10px; margin-top: 2px; }
+.bottom-note { text-align: center; }
+.modal { position: fixed; z-index: 5; inset: 0; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(3,4,18,.76); backdrop-filter: blur(9px); }
+.modal.hidden { display: none; }
+.modal-card { max-height: 90vh; overflow-y: auto; animation: appear .35s ease-out; }
+.modal-symbol { font-size: 38px; margin-bottom: 8px; }
+.message-copy { white-space: pre-line; }
+.primary-button, .secondary-button { border-radius: 30px; padding: 12px 20px; border: 1px solid transparent; font-size: 13px; transition: .2s; }
+.primary-button { color: #211a3a; background: linear-gradient(100deg, #e8c9f3, #f6c5dc); }
+.secondary-button { color: var(--white); background: rgba(255,255,255,.07); border-color: rgba(221,207,255,.3); }
+.primary-button:hover, .secondary-button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.modal-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+.text-button { margin-top: 16px; border: 0; background: none; color: #bbb5d5; font-size: 12px; }
+.proposal-note { margin-bottom: 8px; }
+.privacy-note { font-size: 11px !important; color: #bdb5d2 !important; }
+@keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
+@keyframes floatUp { 0% { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: .45; } 85% { opacity: .35; } 100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; } }
+@keyframes appear { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 520px) {
+  .screen { padding: 18px 12px; }
+  .lock-card, .modal-card { padding: 28px 20px; border-radius: 23px; }
+  .sky { height: 62vh; min-height: 360px; }
+  .moon { width: 92px; height: 92px; }
+  .moon span { font-size: 48px; }
+  .modal-actions > button { flex: 1; }
+}
